@@ -202,8 +202,8 @@ int32_t LzwSetBuffer(void *buff, int32_t buffSize) {
     lzwBuffer = buff;
     lzwDecodeStack = lzwBuffer;
     lzwFdReadBuff = (lzwDecodeStack) + LZW_DECODE_STACK_SIZE;
-    lzwFdWriteBuff = (lzwFdWriteBuff) + LZW_FD_READ_BUFF_SIZE;
-    lzwCodeValue = (int16_t *)((lzwDecodeStack) + LZW_FD_WRITE_BUFF_SIZE);
+    lzwFdWriteBuff = (lzwFdReadBuff) + LZW_FD_READ_BUFF_SIZE;
+    lzwCodeValue = (int16_t *)((lzwFdWriteBuff) + LZW_FD_WRITE_BUFF_SIZE);
     lzwPrefixCode = (uint16_t *)(((uint8_t *)lzwCodeValue) + (LZW_TABLE_SIZE * sizeof(uint16_t)));
     lzwAppendChar = ((uint8_t *)lzwPrefixCode) + (LZW_TABLE_SIZE * sizeof(uint16_t));
     lzwBufferMalloced = false;
